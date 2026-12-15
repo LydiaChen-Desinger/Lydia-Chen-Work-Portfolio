@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陳俐葳 | 設計師作品集</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="image/main-icon.png" type="image">
+</head>
+<body>
+
+  <!-- =========================================
+       四周技術製圖框架 (HUD Perimeter Frame — 穩定版面四角重心)
+       ========================================= -->
+  <div class="hud-frame" aria-hidden="false">
+    <!-- 四個交角的圓點與細線外框 -->
+    <div class="hud-border-box">
+      <span class="corner-dot tl"></span>
+      <span class="corner-dot tr"></span>
+      <span class="corner-dot bl"></span>
+      <span class="corner-dot br"></span>
+    </div>
+
+    <!-- 左上角：系統識別與求職狀態 -->
+    <div class="hud-corner top-left">
+      <div class="hud-row">
+        <span class="micro-accent-dot"></span>
+        <span class="hud-strong">SYSTEM | PORTFOLIO 2026</span>
+      </div>
+      <div class="hud-sub">工作狀態: 開放接案中</div>
+    </div>
+
+    <!-- 右上角：語系切換與快速 PDF 入口 -->
+    <div class="hud-corner top-right">
+      <a href="#contact" class="hud-btn" id="quickPdfBtn">PDF PORTFOLIO</a>
+<!--      <a href="index-en.html" class="hud-btn">TW</a>-->
+    </div>
+
+    <!-- 左下角：核心跨領域規格代碼 -->
+    <div class="hud-corner bottom-left">
+      <div class="hud-sub">專業領域 | T型設計師</div>
+      <div class="hud-strong">品牌行銷 · 數位資產 · 前端設計</div>
+    </div>
+
+    <!-- 右下角：快速單元索引（對齊 5 大核心單元） -->
+    <div class="hud-corner bottom-right">
+      <span class="hud-sub">HOME</span>
+      <div class="hud-index-dots">
+        <button type="button" class="hud-dot-btn" data-target="page-about" title="01 ABOUT">01</button>
+        <button type="button" class="hud-dot-btn" data-target="page-works" title="02 MAIN WORKS">02</button>
+        <button type="button" class="hud-dot-btn" data-target="page-personal" title="03 PERSONAL">03</button>
+        <button type="button" class="hud-dot-btn" data-target="page-contact" title="04 CONTACT">04</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       全版面黑白工業太陽系導覽舞台
+       ========================================= -->
+  <main class="solar-universe" id="solarUniverse">
+    <!-- 極淡工業製圖圓點背景 -->
+    <div class="universe-dots" aria-hidden="true"></div>
+
+    <!-- 滿版軌道線與外擴漣漪畫布（由 JS 精準對齊視窗尺寸繪製） -->
+    <svg class="universe-orbits-svg" id="orbitsSvg" aria-hidden="true"></svg>
+
+    <!-- 正中央實心大圓（淺色高對比核心名片） -->
+    <section class="central-core-circle" id="centralCore" aria-label="Designer Introduction">
+      <div class="core-inner-ring"></div>
+      <div class="core-content">
+        <span class="core-tag">
+          <span class="micro-accent-dot"></span>PORTFOLIO | 2026
+        </span>
+        <h1 class="core-name">陳俐葳</h1>
+        <p class="core-role">跨領域視覺 & 網頁設計師</p>
+        <div class="core-divider"></div>
+        <p class="core-intro">
+          遊走於品牌視覺、數位介面與前端互動之間，<br>
+          結合現代美學與 AI 輔助流程，把想法做成真實上線的作品。
+        </p>
+        <span class="core-hint">SELECT AN ORBITING NODE</span>
+      </div>
+    </section>
+
+    <!-- 繞圈的行星導覽層（5 顆大小不一的核心行星 + 裝飾微衛星） -->
+    <nav class="planet-nav-layer" id="planetNavLayer" aria-label="Primary Navigation">
+      <!-- 行星 01：ABOUT & SKILLS（內圈軌道 0） -->
+      <div class="planet-node" style="--size: 92px;" data-orbit-index="0" data-angle="30" data-speed="0.16">
+        <button type="button" class="planet-flip-btn" data-target="page-about">
+          <span class="planet-face front">
+            <span class="p-num">01</span>
+          </span>
+          <span class="planet-face back">
+            <span class="p-sub">01</span>
+            <span class="p-title">個人簡介</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 行星 03：MAIN WORKS 主要作品（軌道 2，最大主星） -->
+      <div class="planet-node" style="--size: 152px;" data-orbit-index="2" data-angle="215" data-speed="0.10">
+        <button type="button" class="planet-flip-btn is-major" data-target="page-works">
+          <span class="planet-face front">
+            <span class="p-num">02</span>
+          </span>
+          <span class="planet-face back">
+            <span class="p-sub">02</span>
+            <span class="p-title">主要作品</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 行星 04：PERSONAL 個人創作（軌道 3） -->
+      <div class="planet-node" style="--size: 122px;" data-orbit-index="3" data-angle="320" data-speed="-0.11">
+        <button type="button" class="planet-flip-btn" data-target="page-personal">
+          <span class="planet-face front">
+            <span class="p-num">03</span>
+          </span>
+          <span class="planet-face back">
+            <span class="p-sub">03</span>
+            <span class="p-title">個人創作</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 行星 05：CONTACT 聯絡與 PDF（最外主軌道 4） -->
+      <div class="planet-node" style="--size: 98px;" data-orbit-index="4" data-angle="80" data-speed="0.08">
+        <button type="button" class="planet-flip-btn" data-target="page-contact">
+          <span class="planet-face front">
+            <span class="p-num">04</span>
+          </span>
+          <span class="planet-face back">
+            <span class="p-sub">04</span>
+            <span class="p-title">聯絡資訊</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 純裝飾用無字小衛星圓點（維持星系疏密平衡） -->
+      <div class="deco-moon" style="--moon-size: 22px;" data-orbit-index="1" data-angle="315" data-speed="-0.13" aria-hidden="true"></div>
+      <div class="deco-moon is-accent" style="--moon-size: 18px;" data-orbit-index="2" data-angle="35" data-speed="0.10" aria-hidden="true"></div>
+      <div class="deco-moon" style="--moon-size: 16px;" data-orbit-index="4" data-angle="260" data-speed="0.08" aria-hidden="true"></div>
+    </nav>
+  </main>
+
+  <!-- =========================================
+       點擊行星後跳出的「完整淺色內頁視窗框架」
+       ========================================= -->
+  <div class="page-overlay" id="pageOverlay" aria-hidden="true">
+    <div class="page-overlay-header">
+      <div class="overlay-breadcrumb">
+        <span class="micro-accent-dot"></span>
+        <span id="overlayPageLabel">01 | 個人簡介</span>
+      </div>
+      <button type="button" class="overlay-close-btn" id="closeOverlayBtn">
+        <span>✕</span>
+      </button>
+    </div>
+
+   <div class="page-overlay-body">
+      <!-- =========================================
+           內頁 01：ABOUT & SKILLS（大留白非對稱編輯 × 個人照 × 技能影像 × 自動滾動）
+           ========================================= -->
+      <div class="overlay-section is-wide-editorial" id="page-about">
+        <!-- 1. 開頭巨幅宣言 + 個人照非對稱佈局 -->
+        <section class="ab-hero-grid">
+          <div class="ab-hero-left">
+            <div class="ed-meta-top">
+				<span class="micro-accent-dot"></span>
+              <span>資訊 & 能力</span>
+            </div>
+
+            <h2 class="ed-display-title">
+              打造<br>
+              <span class="ed-outline-text">視覺 & 數位</span><br>
+              系統<span class="ed-dot">.</span>
+            </h2>
+
+            <p class="ab-hero-lead">
+              從整體視覺邏輯出發，把品牌識別、平面印刷與網頁前端串在一起思考，做出好看、好用也真正能落地的設計。
+            </p>
+
+            <!-- 極簡關鍵規格列（無框線，僅用細線與圓點分隔） -->
+            <div class="ab-quick-specs">
+              <div class="q-spec">
+                <span class="q-label">專業技能</span>
+                <span class="q-val">品牌形象設計<br>網頁設計製作<br>平面插畫繪圖<br>2D動畫製作<br>AI輔助生成運用</span>
+              </div>
+              <div class="q-spec">
+                <span class="q-label">核心領域</span>
+                <span class="q-val">品牌視覺識別<br>商業平面設計<br>數位行銷視覺<br>網頁與響應式前端開發<br>AI 輔助流程</span>
+              </div>
+              <div class="q-spec">
+                <span class="q-label">實戰經驗</span>
+                <span class="q-val">工業商品宣傳<br>官方網站製作<br>輔助圖形製作<br>團隊動畫企劃執行</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：個人照預留框（含工業製圖四角圓點） -->
+          <div class="ab-portrait-col">
+            <figure class="portrait-frame">
+              <span class="p-corner tl"></span>
+              <span class="p-corner tr"></span>
+              <span class="p-corner bl"></span>
+              <span class="p-corner br"></span>
+
+              <img src="image/myphoto.jpg" alt="陳俐葳個人形象照" class="fit-cover-img portrait-ratio" />
+
+              <figcaption class="frame-caption">
+                <span>FIG 01. DESIGNER PORTRAIT</span>
+                <span>2026 EDITION</span>
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 大留白分隔線 -->
+        <div class="tech-divider large-space"></div>
+
+        <!-- 2. 邊注敘事區（大留白雙欄：左窄邊注 + 右寬留白敘事） -->
+        <section class="ab-narrative-section">
+          <div class="mn-row">
+            <aside class="mn-note">
+              <span class="mn-index">01 | 背景經歷</span>
+              <strong>跨領域視覺整合 × 現代設計工作流</strong>
+            </aside>
+            <div class="mn-body">
+              <p class="mn-lead">
+                過去的設計訓練讓我習慣先看清問題的本質與比例，再決定視覺該長什麼樣子——這套思考方式，後來也一路延伸到我做的每個品牌與網頁專案裡。
+              </p>
+              <p>
+                在設計工作室期間，我接觸過多元的商業需求：從品牌的識別定調、行銷宣傳物（Banner、Flyer）、成套的向量 Icon 與資訊圖表，到整個官方網站的視覺改版。面對不同產業與風格，我更在意的是怎麼把複雜的資訊整理得乾淨、有現代感，讓人在第一眼就能看懂重點。
+				  <br>
+				  現在的工作流程中，我也會搭配生成式 AI 來加速前期的風格測試、視覺發想與前端語法驗證；但最終的版面節奏、向量細節精修，以及 HTML / CSS / JavaScript 的網頁互動，都由自己親手把關，確保交出去的每個檔案都經得起檢視。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. 參考 Carme 的「雙向無限自動滾動軟體技能軌道 (Software Marquee)」 -->
+        <section class="software-marquee-section" aria-label="Software and Technical Stack">
+          <div class="marquee-header">
+            <span class="micro-accent-dot"></span>
+            <span>工具 | 軟體</span>
+          </div>
+
+          <div class="marquee-wrapper">
+            <!-- 第一排：向左自動滾動（視覺與動態軟體） -->
+            <div class="marquee-track track-left">
+              <div class="marquee-content">
+                <span class="tool-pill"><i class="dot"></i>ILLUSTRATOR</span>
+                <span class="tool-pill"><i class="dot"></i>PHOTOSHOP</span>
+                <span class="tool-pill"><i class="dot"></i>DREAMWEAVER</span>
+				  <span class="tool-pill"><i class="dot"></i>INDESIGN</span>
+				  <span class="tool-pill"><i class="dot"></i>PREMIERE</span>
+                <span class="tool-pill"><i class="dot"></i>AFTER EFFECTS</span>
+              </div>
+              <!-- 無縫循環複製組 -->
+              <div class="marquee-content" aria-hidden="true">
+                <span class="tool-pill"><i class="dot"></i>ILLUSTRATOR</span>
+                <span class="tool-pill"><i class="dot"></i>PHOTOSHOP</span>
+                <span class="tool-pill"><i class="dot"></i>DREAMWEAVER</span>
+				  <span class="tool-pill"><i class="dot"></i>INDESIGN</span>
+				  <span class="tool-pill"><i class="dot"></i>PREMIERE</span>
+                <span class="tool-pill"><i class="dot"></i>AFTER EFFECTS</span>
+              </div>
+            </div>
+
+            <!-- 第二排：向右自動滾動（網頁前端與系統開發技術） -->
+            <div class="marquee-track track-right">
+              <div class="marquee-content">
+                <span class="tool-pill is-dark"><i class="dot"></i>CANVA</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>BLENDER</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>AUTODECK MAYA</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>CLIP STUDIO PAINT</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>FIGMA</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>GENERATIVE AI WORKFLOW</span>
+              </div>
+              <!-- 無縫循環複製組 -->
+              <div class="marquee-content" aria-hidden="true">
+                <span class="tool-pill is-dark"><i class="dot"></i>CANVA</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>BLENDER</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>AUTODECK MAYA</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>CLIP STUDIO PAINT</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>FIGMA</span>
+                <span class="tool-pill is-dark"><i class="dot"></i>GENERATIVE AI WORKFLOW</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. 三大核心技能 × 代表照片非對稱展示區（大留白交錯排版） -->
+        <section class="skills-showcase-section">
+          <div class="section-intro-row">
+            <span class="mn-index">02 | 職涯經歷 & 專業認證</span>
+            <h3 class="sub-display-title">過往經歷 & 里程</h3>
+          </div>
+          <div class="satz-ledger-wrapper">
+
+          <!-- 01. 工作經歷 (WORK EXPERIENCE) -->
+          <section class="satz-category-row">
+            <div class="satz-cat-label">
+              <span class="cat-num">01</span>
+              <h3>工作 & 學歷</h3>
+            </div>
+
+            <div class="satz-cat-list">
+              <div class="satz-item is-featured">
+                <div class="satz-item-main">
+                  <strong class="satz-title">形上設計 — 視覺與網頁設計師</strong>
+                  <span class="satz-sub">負責企業官網視覺改版、B2B 品牌數位行銷視覺、Icon 系統與響應式前端切版</span>
+                </div>
+                <span class="satz-meta">2026</span>
+              </div>
+
+              <div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">朝陽科技大學 — 視覺傳達設計系（學士）</strong>
+                  <span class="satz-sub">品牌識別系統、數位動畫製作、視覺敘事與媒體整合</span>
+                </div>
+                <span class="satz-meta">2021 - 2026 GRADUATED</span>
+              </div>
+				
+				<div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">樟樹國際實創高級中等學校 — 多媒體動畫系</strong>
+                  <span class="satz-sub">動態影像基礎、分鏡腳本與數位多媒體設計訓練</span>
+                </div>
+                <span class="satz-meta">2018 - 2021 GRADUATED</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02. 參展經歷 (EXHIBITIONS) -->
+          <section class="satz-category-row">
+            <div class="satz-cat-label">
+              <span class="cat-num">02</span>
+              <h3>參展經歷</h3>
+            </div>
+
+            <div class="satz-cat-list">
+              <div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">新一代設計展 (YODEX)</strong>
+                  <span class="satz-sub">畢業專題設計公開展出</span>
+                </div>
+                <span class="satz-meta">2026 TAIPEI</span>
+              </div>
+
+              <div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">放視大賞 (Vision Get Wild)</strong>
+                  <span class="satz-sub">數位內容與視覺傳達設計類展出</span>
+                </div>
+                <span class="satz-meta">2026 KAOHSIUNG</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03. 獲獎紀錄 (AWARDS & HONORS) -->
+          <section class="satz-category-row">
+            <div class="satz-cat-label">
+              <span class="cat-num">03</span>
+              <h3>研究 & 獲獎</h3>
+            </div>
+
+            <div class="satz-cat-list">
+              <div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">國科會大專學生研究計畫 — AI 生成動畫研究</strong>
+                  <span class="satz-sub">探索生成式人工智慧於動態影像製作流程中的故事創作與應用</span>
+                </div>
+                <span class="satz-meta">NSTC RESEARCH</span>
+              </div>
+
+              <div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">藝術基因全面增幅｜生物科技插畫設計獎 — 佳作</strong>
+                  <span class="satz-sub">將生技科學概念轉化為具敘事張力的視覺插畫表現</span>
+                </div>
+                <span class="satz-meta">HONORABLE MENTION</span>
+              </div>
+				
+				<div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">第三屆群馥盃設計大賽 — 佳作</strong>
+                  <span class="satz-sub">商業視覺整合與插畫創意表現競賽獲獎</span>
+                </div>
+                <span class="satz-meta">HONORABLE MENTION</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04. 執照與專業認證 (LICENSES & CERTIFICATIONS) -->
+          <section class="satz-category-row">
+            <div class="satz-cat-label">
+              <span class="cat-num">04</span>
+              <h3>專業證照</h3>
+            </div>
+
+            <div class="satz-cat-list">
+              <div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">Adobe Certified Professional (ACP) 國際設計認證</strong>
+                  <span class="satz-sub">視覺設計與數位影像專業軟體實務認證</span>
+                </div>
+                <span class="satz-meta">CERTIFIED</span>
+              </div>
+
+              <div class="satz-item">
+                <div class="satz-item-main">
+                  <strong class="satz-title">丙級技術士印前製程-圖文組版項</strong>
+                  <span class="satz-sub">基礎視覺版面與印刷製程實務認證</span>
+                </div>
+                <span class="satz-meta">CERTIFIED</span>
+              </div>
+            </div>
+
+          </section>
+
+        </div>
+          
+        </section>
+
+        <!-- 底部導向「主要作品」行動區 -->
+        <div class="ab-footer-cta">
+          <div class="tech-divider"></div>
+          <div class="cta-flex">
+            <div>
+              <span class="mn-index">下一篇章</span>
+              <h3 class="cta-heading">檢視主要商業與數位設計作品</h3>
+            </div>
+            <button type="button" class="ed-link-btn" onclick="switchOverlayPage('page-works', '02 | 主要作品')">
+              <span>前往作品頁面</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+     <!-- =========================================
+           內頁 03：MAIN WORKS（極簡交錯排版 × 大留白間距 × 6 件精選代表作）
+           ========================================= -->
+      <div class="overlay-section is-wide-editorial" id="page-works">
+        <!-- 1. 頂部留白標題區 -->
+        <header class="works-page-header">
+          <div class="ed-meta-top">
+            <span class="micro-accent-dot"></span>
+            <span>主要能力作品</span>
+          </div>
+
+          <div class="works-header-split">
+            <h2 class="ed-display-title">
+              精選作品<br>
+              <span class="ed-outline-text">商業 & 數位</span><span class="ed-dot">.</span>
+            </h2>
+
+            <div class="works-header-right">
+              <p class="works-lead-desc">
+                精選 6 件商業視覺與數位開發代表作——點擊任一作品開啟完整檔案，檢視設計脈絡與執行細節。
+              </p>
+
+              <!-- 極簡分類篩選 -->
+              <div class="works-filter-bar" role="tablist">
+                <button type="button" class="filter-pill is-active" data-filter="all">全部作品 [06]</button>
+                <button type="button" class="filter-pill" data-filter="web">網頁 & UI</button>
+                <button type="button" class="filter-pill" data-filter="visual">視覺 & 圖表</button>
+                <button type="button" class="filter-pill" data-filter="brand">品牌 & 平面</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- 2. 大留白非對稱交錯作品網格（僅保留標題 + 簡短介紹） -->
+        <section class="editorial-works-grid" id="mainWorksGrid">
+          <!-- 作品 01 -->
+          <article class="ew-card" data-category="web" data-case-id="0">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+              <!-- 替換圖片時改為：<img src="images/work-01.jpg" alt="作品名稱"> -->
+              <div class="ew-visual-canvas">
+                <img src="image/work-01.jpg" alt="設計工作室雙語官網改版" class="fit-cover-img" />
+              </div>
+            </div>
+            <span class="ew-index">01 | 網頁設計 & 前端開發</span>
+            <h3 class="ew-title">設計工作室雙語官網改版與雙軌架構實作</h3>
+            <p class="ew-excerpt">針對二十年品牌提出兩種現代視覺架構，獨立完成響應式切版與克制微互動。</p>
+          </article>
+
+          <!-- 作品 02（右側交錯下沉） -->
+          <article class="ew-card is-staggered" data-category="visual" data-case-id="1">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+              <div class="ew-visual-canvas">
+                <img src="image/work-02.jpg" alt="設計工作室雙語官網改版" class="fit-cover-img" />
+              </div>
+            </div>
+            <span class="ew-index">02 | 視覺系統 & 資訊圖表</span>
+            <h3 class="ew-title">科技產品線向量 Icon 系統與數據視覺化</h3>
+            <p class="ew-excerpt">建立三種風格共九款標準化圖示規範，並將硬體數據轉化為高可讀長條圖。</p>
+          </article>
+
+          <!-- 作品 03 -->
+          <article class="ew-card" data-category="visual" data-case-id="2">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+              <div class="ew-visual-canvas">
+                <img src="image/work-03.jpg" alt="設計工作室雙語官網改版" class="fit-cover-img" />
+              </div>
+            </div>
+            <span class="ew-index">03 | 數位行銷 & 主視覺</span>
+            <h3 class="ew-title">高解析品牌 Banner 視覺與構圖系統</h3>
+            <p class="ew-excerpt">針對多元產品定位打造七組寬幅主視覺，平衡技術資訊密度與現代商業美感。</p>
+          </article>
+
+          <!-- 作品 04（右側交錯下沉） -->
+          <article class="ew-card is-staggered" data-category="web" data-case-id="3">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+              <div class="ew-visual-canvas">
+                <img src="image/work-04.jpg" alt="設計工作室雙語官網改版" class="fit-cover-img" />
+              </div>
+            </div>
+            <span class="ew-index">04 | 網頁輔助視覺系統</span>
+            <h3 class="ew-title">模組化網頁背景圖素與雙版本視覺架構</h3>
+            <p class="ew-excerpt">設計兩組雙版本網頁輔助拼圖，為長版面網頁提供具層次感且不干擾閱讀的視覺底蘊。</p>
+          </article>
+
+          <!-- 作品 05 -->
+          <article class="ew-card" data-category="brand" data-case-id="4">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+              <div class="ew-visual-canvas">
+                <img src="image/work-05.jpg" alt="設計工作室雙語官網改版" class="fit-cover-img" />
+              </div>
+            </div>
+            <span class="ew-index">05 | 商業平面 & 輔銷整合</span>
+            <h3 class="ew-title">商業推廣 Flyer 雙面排版與行銷宣傳圖設計</h3>
+            <p class="ew-excerpt">整合印刷宣傳單與輔助宣傳素材，以清晰資訊層級提升商業溝通效率。</p>
+          </article>
+
+          <!-- 作品 06（右側交錯下沉） -->
+          <article class="ew-card is-staggered" data-category="brand" data-case-id="5">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+              <div class="ew-visual-canvas">
+                <img src="image/work-06.jpg" alt="設計工作室雙語官網改版" class="fit-cover-img" />
+              </div>
+            </div>
+            <span class="ew-index">06 | 品牌識別 & 包裝行銷</span>
+            <h3 class="ew-title">在地石花菜品牌重塑與系列產品包裝設計</h3>
+            <p class="ew-excerpt">從市場定位與行銷企劃出發，為傳統海藻農產打造兼具現代美感與貨架辨識度的品牌包裝系統。</p>
+          </article>
+        </section>
+
+        <!-- 底部導向「個人創作」行動區 -->
+        <div class="ab-footer-cta">
+          <div class="tech-divider"></div>
+          <div class="cta-flex">
+            <div>
+              <span class="mn-index">下一篇章</span>
+              <h3 class="cta-heading">探索個人設計實驗與動畫創作</h3>
+            </div>
+            <button type="button" class="ed-link-btn" onclick="switchOverlayPage('page-personal', '03 | 個人創作')">
+              <span>前往個人創作</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================
+           內頁 04：PERSONAL（個人創作 × 動畫放映室 × 概念實驗）
+           ========================================= -->
+      <div class="overlay-section is-wide-editorial" id="page-personal">
+        <!-- 1. 頂部留白標題區 -->
+        <header class="works-page-header">
+          <div class="ed-meta-top">
+            <span class="micro-accent-dot"></span>
+            <span>個人創作 & 動態實驗</span>
+          </div>
+
+          <div class="works-header-split">
+            <h2 class="ed-display-title">
+              動畫 &<br>
+              <span class="ed-outline-text">個人插畫</span><br>
+              創作集<span class="ed-dot">.</span>
+            </h2>
+
+            <div class="works-header-right">
+              <p class="works-lead-desc">
+                跳脫商業規範的個人創作領域——涵蓋原創插畫動畫、音樂動態視覺、獲獎插畫系列以及實體刊物裝幀探索。
+              </p>
+
+              <!-- 個人創作分類篩選（全部 / 動畫作品 / 視覺與工業概念） -->
+              <div class="works-filter-bar" role="tablist">
+                <button type="button" class="personal-filter-pill is-active" data-pfilter="all">全部創作 [04]</button>
+                <button type="button" class="personal-filter-pill" data-pfilter="motion">插畫 & 動態影像</button>
+                <button type="button" class="personal-filter-pill" data-pfilter="concept">插畫 & 裝幀設計</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- 2. 個人動態精選放映框 (Featured Motion Reel / 主打動畫展示) -->
+        <section class="motion-reel-stage" aria-label="Featured Animation Reel">
+          <div class="reel-meta-bar">
+            <span><i class="micro-accent-dot"></i>主打放映 | 畢業製作原創插畫動畫</span>
+            <span class="reel-spec">16:9 | 2D ILLUSTRATION & MOTION</span>
+          </div>
+
+          <div class="reel-frame-box" id="featuredReelBox">
+  <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+  <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+  
+  <iframe class="reel-video" src="https://www.youtube.com/embed/62A6sVSI3u4" title="主打放映 | 畢業製作原創插畫動畫" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+        </section>
+
+        <!-- 3. 大留白交錯作品網格（動畫作品 + 平面/工業概念創作，僅保留標題與簡短介紹） -->
+        <section class="editorial-works-grid" id="personalWorksGrid">
+          <!-- 個人創作 01：動畫作品 (Hover 自動預覽播放) -->
+          <article class="pw-card is-motion-item" data-pcategory="motion" data-personal-id="0">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+              <span class="motion-badge">● 動態影像 | VIDEO</span>
+
+              <div class="ew-visual-canvas">
+  <img src="image/perwork-01-detail-1.png" alt="音樂節奏與動態文字歌詞實驗短片" class="fit-cover-img" />
+</div>
+            </div>
+            <span class="ew-index">01 | 動態字體 & 音樂影像</span>
+            <h3 class="ew-title">音樂節奏與動態文字歌詞實驗短片</h3>
+            <p class="ew-excerpt">結合歌曲韻律與視覺轉場，透過字體動態編排放大音樂的情緒張力。</p>
+          </article>
+
+          <!-- 個人創作 02：動畫作品（右側交錯下沉） -->
+          <article class="pw-card is-staggered is-motion-item" data-pcategory="motion" data-personal-id="1">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+              <span class="motion-badge">● 平面動畫 | ARCHIVE</span>
+
+              <div class="ew-visual-canvas">
+  <img src="image/perwork-02-detail-1.jpg" alt="原創插畫動畫" class="fit-cover-img" />
+</div>
+            </div>
+            <span class="ew-index">02 | 畢業製作 & 視覺敘事</span>
+            <h3 class="ew-title">原創插畫動畫｜角色美術設定與分鏡敘事</h3>
+            <p class="ew-excerpt">新一代設計展展出專題，完整收錄手繪質感角色、場景美術與動態節奏規劃。</p>
+          </article>
+
+          <!-- 個人創作 03：概念設計 / 工業設計作品 -->
+          <article class="pw-card" data-pcategory="concept" data-personal-id="2">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+
+              <div class="ew-visual-canvas">
+                <img src="image/perwork-03-hero.jpg" class="fit-cover-img" />
+              </div>
+            </div>
+            <span class="ew-index">03 | 競賽獲獎 & 圖案設計</span>
+            <h3 class="ew-title">主題概念插畫海報與連續印花圖案系列</h3>
+            <p class="ew-excerpt">收錄「生物科技插畫獎」與「群馥盃圖案設計大賽」雙料佳作，展現細膩的圖像敘事與應用延伸。</p>
+          </article>
+
+          <!-- 個人創作 04：視覺實驗 / AI 影像探索（右側交錯下沉） -->
+          <article class="pw-card is-staggered" data-pcategory="concept" data-personal-id="3">
+            <div class="ew-media-box">
+              <span class="vf-corner tl"></span><span class="vf-corner tr"></span>
+              <span class="vf-corner bl"></span><span class="vf-corner br"></span>
+
+              <div class="ew-visual-canvas">
+                <img src="image/perwork-04-hero.jpg" class="fit-cover-img" />
+              </div>
+            </div>
+            <span class="ew-index">04 | 實體裝幀 & 編輯排版</span>
+            <h3 class="ew-title">概念音樂專輯包裝與獨立插畫刊物設計</h3>
+            <p class="ew-excerpt">探索紙本翻閱手感、版面留白節奏與音樂視覺氛圍的跨媒材裝幀實驗。</p>
+          </article>
+        </section>
+
+        <!-- 底部導向「聯絡方式」行動區 -->
+        <div class="ab-footer-cta">
+          <div class="tech-divider"></div>
+          <div class="cta-flex">
+            <div>
+              <span class="mn-index">下一篇章</span>
+              <h3 class="cta-heading">取得聯繫或下載完整 PDF 作品集</h3>
+            </div>
+            <button type="button" class="ed-link-btn" onclick="switchOverlayPage('page-contact', '04 | 聯絡資訊')">
+              <span>前往聯絡資訊</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================
+           內頁 05：CONTACT（聯絡資訊、PDF 作品集下載與個人社群連結）
+           ========================================= -->
+      <div class="overlay-section is-wide-editorial" id="page-contact">
+        <!-- 1. 頂部巨幅宣言區 -->
+        <header class="contact-page-header">
+          <div class="ed-meta-top">
+            <span class="micro-accent-dot"></span>
+            <span>聯絡資訊 & 檔案下載</span>
+          </div>
+
+          <div class="contact-header-split">
+            <h2 class="ed-display-title">
+              開啟<br>
+              <span class="ed-outline-text">合作 & 設計</span><br>
+              對話<span class="ed-dot">.</span>
+            </h2>
+
+            <p class="contact-lead-desc">
+              目前開放全職視覺設計、UI/UX 與網頁前端設計職位機會，亦歡迎專案合作洽詢。隨時透過電子郵件聯繫，或直接下載完整版 PDF 作品集留存。
+            </p>
+          </div>
+        </header>
+
+        <!-- 2. 核心聯絡行動雙欄（左側：直接寫信與一鍵複製 / 右側：PDF 作品集檔案下載） -->
+        <section class="contact-action-grid">
+          <!-- 左側：Email 互動區塊 -->
+          <div class="contact-card-box">
+            <span class="p-corner tl"></span><span class="p-corner tr"></span>
+            <span class="p-corner bl"></span><span class="p-corner br"></span>
+
+            <div class="cc-top-meta">
+              <span>01 | 電子郵件聯繫</span>
+              <span class="cc-status">● 24 小時內回覆</span>
+            </div>
+
+            <a href="mailto:4me2use1114@gmail.com" class="cc-email-link" id="contactEmailText">
+              4me2use1114@gmail.com
+            </a>
+
+            <div class="cc-btn-row">
+              <button type="button" class="ed-link-btn" id="copyEmailBtn">
+                <span id="copyBtnLabel">複製信箱地址</span>
+                <span>⧉</span>
+              </button>
+              <a href="mailto:4me2use1114@gmail.com" class="dossier-btn-outline">
+                <span>開啟郵件軟體 ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 右側：完整 PDF 作品集下載區塊 -->
+          <div class="contact-card-box is-dark-dossier">
+            <span class="p-corner tl"></span><span class="p-corner tr"></span>
+            <span class="p-corner bl"></span><span class="p-corner br"></span>
+
+            <div class="cc-top-meta">
+              <span>02 | 作品集精選檔案</span>
+              <span>PDF | 2026 EDITION</span>
+            </div>
+
+            <h3 class="cc-dossier-title">完整作品集檔案<br>Portfolio Dossier (PDF)</h3>
+            <p class="cc-dossier-desc">
+              彙整精選商業視覺系統、網頁架構案例與個人動態插畫作品，方便面試簡報與團隊內部傳閱。
+            </p>
+
+            <!-- 放入真實 PDF 檔案時，將 href 改為例如 "files/Portfolio_2026.pdf" -->
+            <a href="https://drive.google.com/file/d/1W8vz7JLWkg9NSjawKBKZNuUELZ3_L7gi/view?usp=sharing" download class="cc-download-btn">
+              <span>下載完整 PDF 作品集</span>
+              <span>↓</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- 底部頁尾版權與回到首頁星系按鈕 -->
+        <footer class="dossier-end-footer">
+          <span>© 2026 陳俐葳. ALL RIGHTS RESERVED.</span>
+          <button type="button" class="back-orbit-btn" onclick="document.getElementById('closeOverlayBtn').click()">
+            <span>RETURN TO ORBITAL MAP</span>
+            <span>●</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+	<!-- =========================================
+       作品單獨介紹畫面（第二層向上抽出式檔案夾 — Stacked File Drawer）
+       ========================================= -->
+  <div class="case-drawer-overlay" id="caseModal" aria-hidden="true">
+    <div class="case-drawer-header">
+      <button type="button" class="drawer-back-btn" id="cmCloseBtn">
+        <span>← BACK TO WORKS</span>
+      </button>
+      <span class="case-modal-code" id="cmCode">CASE 01 | WEB & FRONT-END</span>
+    </div>
+
+    <div class="case-drawer-body">
+      <div class="case-dossier-container">
+        <!-- 1. 檔案頂部標題與角色規格 -->
+        <header class="cd-header">
+          <h2 class="cd-title" id="cmTitle">專案標題</h2>
+          <div class="cd-specs-bar">
+            <div class="cd-spec-item">
+              <span class="cd-label">執行內容</span>
+              <span class="cd-val" id="cmRole">UI Design, Front-End</span>
+            </div>
+            <div class="cd-spec-item">
+              <span class="cd-label">製作年份</span>
+              <span class="cd-val" id="cmYear">2026</span>
+            </div>
+            <div class="cd-spec-item">
+              <span class="cd-label">交付項目</span>
+              <span class="cd-val" id="cmDeliverables">Responsive Web / Visual System</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- 2. 主視覺大圖 / 動畫影片展示框（依作品類型自動切換） -->
+        <figure class="cd-hero-visual">
+          <!-- 動態作品專用播放器（當開啟動畫作品時自動顯示） -->
+          <div class="cd-video-stage" id="cmVideoStage" style="display: none;">
+  <iframe
+    id="cmYoutubePlayer"
+    style="display: none; width: 100%; height: 100%; border: 0;"
+    title="YouTube video player"
+    frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+  </iframe>
+  <video id="cmVideoPlayer" controls playsinline loop></video>
+  <div class="reel-placeholder is-modal-video" id="cmVideoPlaceholder">
+    <div class="play-ring">▶</div>
+    <span class="ph-code" id="cmVideoLabel">ANIMATION PLAYER | 動畫作品播放區</span>
+    <span class="ph-tip">填入 youtubeId 即可直接播放</span>
+  </div>
+</div>
+
+          <!-- 靜態作品專用大圖框 -->
+          <div class="photo-placeholder landscape-ratio" id="cmImageStage">
+            <div class="ph-crosshair">+</div>
+            <span class="ph-code" id="cmVisualLabel">HERO VISUAL | 作品主視覺大圖位置</span>
+            <span class="ph-tip">放入該專案最完整的主視覺 Mockup 或首頁全幅截圖</span>
+          </div>
+        </figure>
+
+        <!-- 3. 大留白雙欄專案脈絡（背景挑戰 + 執行解法） -->
+        <section class="cd-narrative-grid">
+          <div class="cd-block">
+            <span class="cd-num">01 | CONTEXT & CHALLENGE</span>
+            <h3>專案背景與設計課題</h3>
+            <p id="cmContext">背景說明文案...</p>
+          </div>
+
+          <div class="cd-block">
+            <span class="cd-num">02 | DESIGN & EXECUTION</span>
+            <h3>系統拆解與執行細節</h3>
+            <p id="cmExecution">執行細節文案...</p>
+          </div>
+        </section>
+
+        <!-- 4. 延伸細節圖庫預留區（支援放入 2 張細節展示圖） -->
+        <section class="cd-gallery-stack">
+          <div class="cd-gallery-item">
+            <div class="photo-placeholder landscape-ratio">
+              <div class="ph-crosshair">+</div>
+              <span class="ph-code">DETAIL FIGURE | 設計規範與元件拆解圖</span>
+            </div>
+          </div>
+          <div class="cd-gallery-item">
+            <div class="photo-placeholder landscape-ratio">
+              <div class="ph-crosshair">+</div>
+              <span class="ph-code">DETAIL FIGURE | 多裝置響應式或應用情境圖</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+	
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2328 @@
+@charset "UTF-8";
+/* =========================================
+   1. 全站變數：純粹黑白灰工業基調 + 極微弱個人紫點綴
+   ========================================= */
+:root {
+  --dark-bg: #16161A;
+  --dark-core: #141417;
+  --dark-line: rgba(255, 255, 255, 0.22);
+  --dark-line-faint: rgba(255, 255, 255, 0.08);
+  --dark-text-main: #F6F6F8;
+  --dark-text-muted: #8A8A98;
+
+  /* 淺色內頁紙張 */
+  --light-bg: #F6F6F8;
+  --light-surface: #FFFFFF;
+  --light-border: #D4D4DC;
+  --light-text-main: #16161A;
+  --light-text-muted: #6E56CF;
+
+  /* 極低調的個人代表色（僅用於小狀態指示點） */
+  --accent-dot: #9B8AFB;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--dark-bg);
+  color: var(--dark-text-main);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.micro-accent-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-dot);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+/* =========================================
+   四周技術製圖框架 (HUD Perimeter Frame)
+   ========================================= */
+.hud-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none; /* 空白處完全穿透，不影響中央行星互動 */
+}
+
+/* 距離螢幕邊緣 20px 的細線外框 */
+.hud-border-box {
+  position: absolute;
+  inset: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 四角實心圓點錨點 */
+.corner-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.corner-dot.tl { top: -3px; left: -3px; }
+.corner-dot.tr { top: -3px; right: -3px; }
+.corner-dot.bl { bottom: -3px; left: -3px; }
+.corner-dot.br { bottom: -3px; right: -3px; }
+
+/* 四個角落文字與按鈕容器 */
+.hud-corner {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: var(--font-mono);
+  pointer-events: auto;
+}
+
+.hud-corner.top-left {
+  top: 36px;
+  left: 40px;
+}
+
+.hud-corner.top-right {
+  top: 36px;
+  right: 40px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-corner.bottom-left {
+  bottom: 36px;
+  left: 40px;
+}
+
+.hud-corner.bottom-right {
+  bottom: 36px;
+  right: 40px;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.hud-strong {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--dark-text-main);
+}
+
+.hud-sub {
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  color: var(--dark-text-muted);
+}
+
+.hud-btn {
+  padding: 10px 25px;
+  border: 1px solid var(--dark-line);
+  background: rgba(22, 22, 26, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--dark-text-main);
+  font-family: var(--font-mono);
+	font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.hud-btn:hover {
+  background-color: #FFFFFF;
+  color: #16161A;
+  border-color: #FFFFFF;
+}
+
+/* 右下角快速數字索引 */
+.hud-index-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.hud-dot-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: 1px solid var(--dark-line);
+  background: rgba(22, 22, 26, 0.85);
+  color: var(--dark-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hud-dot-btn:hover {
+  border-color: #FFFFFF;
+  background-color: #FFFFFF;
+  color: #16161A;
+}
+
+/* =========================================
+   2. 全版面黑白太陽系舞台
+   ========================================= */
+.solar-universe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.universe-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.universe-orbits-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 外擴同心圓漣漪（加粗線條） */
+.ripple-wave {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.8);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rippleSpread 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ripple-wave.delay-1 { animation-delay: 3s; }
+.ripple-wave.delay-2 { animation-delay: 6s; }
+
+@keyframes rippleSpread {
+  0% {
+    transform: scale(0.24);
+    opacity: 0.65;
+    stroke-width: 2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+    stroke-width: 0.6;
+  }
+}
+
+/* =========================================
+   3. 正中央實心大圓（延續你調整的淺灰白高對比核心）
+   ========================================= */
+.central-core-circle {
+  position: relative;
+  z-index: 15;
+  width: clamp(220px, 42vmin, 480px);
+  height: clamp(220px, 42vmin, 480px);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--light-bg);
+  border: 3px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 0 0 12px rgba(255, 255, 255, 0.03),
+    0 24px 60px rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(16px, 3vmin, 34px);
+}
+
+.core-inner-ring {
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 3px dashed rgba(22, 22, 26, 0.25);
+  pointer-events: none;
+}
+
+.core-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.core-tag {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  color: var(--dark-text-muted);
+  margin-bottom: 10px;
+}
+
+.core-name {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--light-text-main);
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.core-role {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--light-text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 14px;
+}
+
+.core-divider {
+  width: 28px;
+  height: 1.5px;
+  background-color: rgba(22, 22, 26, 0.2);
+  margin-bottom: 14px;
+}
+
+.core-intro {
+  font-size: 0.6rem;
+  line-height: 1.65;
+  color: var(--light-text-main);
+  margin-bottom: 16px;
+}
+
+.core-hint {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  color: var(--dark-text-muted);
+}
+
+/* =========================================
+   4. 繞圈行星導覽（大小不一 + 圓心精準置中對齊軌道）
+   ========================================= */
+.planet-nav-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+
+/* 依據各自 --size 自動計算負邊距，保證每顆大小不同的行星都 100% 圓心壓在軌道線上 */
+.planet-node {
+  --size: 100px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin-left: calc(var(--size) / -2);
+  margin-top: calc(var(--size) / -2);
+  pointer-events: auto;
+  will-change: transform;
+}
+
+/* 裝飾性無字小衛星 */
+.deco-moon {
+  --moon-size: 20px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--moon-size);
+  height: var(--moon-size);
+  margin-left: calc(var(--moon-size) / -2);
+  margin-top: calc(var(--moon-size) / -2);
+  border-radius: 50%;
+  background-color: #F6F6F8;
+  border: 1.5px solid #16161A;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.deco-moon.is-accent {
+  background-color: var(--accent-dot);
+  box-shadow: 0 0 12px rgba(155, 138, 251, 0.7);
+}
+
+/* 固定外層感應尺寸，零 Glitch 3D 翻轉 */
+.planet-flip-btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  perspective: 1000px;
+  outline: none;
+}
+
+.planet-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.55s var(--transition-smooth), box-shadow 0.35s ease;
+}
+
+/* 正面：深炭黑實心圓 + 加粗 2px 白框 */
+.planet-face.front {
+  background: var(--dark-core);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.8);
+  color: #FFFFFF;
+  transform: rotateY(0deg);
+}
+
+/* 主星 (03 WORKS) 增加外圈光環區隔層次 */
+.planet-flip-btn.is-major .planet-face.front {
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12), 0 10px 28px rgba(0, 0, 0, 0.85);
+}
+
+.p-num {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.p-mini-label {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--dark-text-muted);
+  margin-top: 2px;
+}
+
+/* 背面：翻面後反轉為純白實心圓 + 黑字高對比 */
+.planet-face.back {
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+  color: #16161A;
+  transform: rotateY(180deg);
+}
+
+.p-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: #6E6E77;
+  letter-spacing: 0.1em;
+  margin-bottom: 2px;
+}
+
+.p-title {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #16161A;
+  letter-spacing: 0.06em;
+}
+
+.planet-flip-btn:hover .planet-face.front,
+.planet-flip-btn:focus-visible .planet-face.front {
+  transform: rotateY(-180deg);
+}
+
+.planet-flip-btn:hover .planet-face.back,
+.planet-flip-btn:focus-visible .planet-face.back {
+  transform: rotateY(0deg);
+}
+
+/* =========================================
+   5. 點擊行星後跳出的「抽屜檔案夾式內頁 (File Drawer Sheet)」
+   ========================================= */
+.page-overlay {
+  position: fixed;
+  top: 24px; /* 頂部留白露出後方深色宇宙，營造抽屜抽出的層次感 */
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  z-index: 100;
+  background-color: var(--light-bg);
+  color: var(--light-text-main);
+  border-radius: 28px 28px 0 0; /* 上方左右兩角圓弧 */
+  border-top: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-left: 1px solid var(--light-border);
+  border-right: 1px solid var(--light-border);
+  box-shadow: 0 -24px 64px rgba(0, 0, 0, 0.82);
+  display: flex;
+  flex-direction: column;
+
+  /* 預設完整收在視窗最底部下方 */
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(102%);
+  transition:
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.65s;
+  will-change: transform;
+}
+
+.page-overlay.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.page-overlay-header {
+  position: relative;
+  height: 76px;
+  padding: 0 40px;
+  border-bottom: 1.5px solid var(--light-border);
+  background-color: var(--light-bg);
+  border-radius: 28px 28px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+/* 檔案夾頂部中央工業把手刻度裝飾 */
+.page-overlay-header::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--light-border);
+}
+
+.overlay-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--light-text-main);
+}
+
+.overlay-close-btn {
+  display: inline-flex;
+  align-items: center;
+	border: none;
+	 background-color: transparent;
+  font-family: var(--font-mono);
+  font-size: 3rem;
+  color: var(--light-text-main);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.overlay-close-btn:hover {
+  color: var(--light-text-muted);
+}
+
+.page-overlay-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 56px 40px 80px;
+}
+
+.overlay-section {
+  display: none;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.overlay-section.active {
+  display: block;
+  animation: contentFadeUp 0.5s 0.18s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes contentFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   6. 內頁 01：ABOUT & SKILLS（大留白非對稱編輯 × 照片框 × 軟體滾動軌道）
+   ========================================= */
+.overlay-section.is-wide-editorial {
+  max-width: 1360px; /* 解放寬度，創造左右大留白空間 */
+  padding: 24px 24px 60px;
+}
+
+.ed-meta-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--light-text-muted);
+  margin-bottom: 28px;
+}
+
+/* 1. 開頭巨幅宣言 + 個人照非對稱網格 */
+.ab-hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 80px;
+  align-items: start;
+  margin-bottom: 100px;
+}
+
+.ed-display-title {
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  color: var(--light-text-main);
+  margin-bottom: 36px;
+}
+
+.ed-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--light-text-main);
+}
+
+.ed-dot {
+  color: var(--light-text-muted);
+}
+
+.ab-hero-lead {
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.75;
+  color: var(--light-text-main);
+  max-width: 540px;
+  margin-bottom: 44px;
+}
+
+/* 極簡規格橫列 */
+.ab-quick-specs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--light-border);
+}
+
+.q-spec {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.q-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8A8A98;
+}
+
+.q-val {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--light-text-main);
+}
+
+/* 個人照與技能代表照共用工業製圖框架 */
+.portrait-frame,
+.skill-media-frame {
+  position: relative;
+  margin: 0;
+  background-color: #EAEAEF;
+  border: 1px solid var(--light-border);
+  padding: 12px;
+  transition: border-color 0.35s ease;
+}
+
+.portrait-frame:hover,
+.skill-media-frame:hover {
+  border-color: var(--light-text-main);
+}
+
+.portrait-frame img,
+.skill-media-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(35%);
+  transition: filter 0.55s var(--transition-smooth), transform 0.65s var(--transition-smooth);
+}
+
+.portrait-frame:hover img,
+.skill-media-frame:hover img {
+  filter: grayscale(0%);
+}
+
+/* 四角小圓點標記 */
+.p-corner {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--light-text-main);
+  z-index: 3;
+}
+
+.p-corner.tl { top: -3px; left: -3px; }
+.p-corner.tr { top: -3px; right: -3px; }
+.p-corner.bl { bottom: -3px; left: -3px; }
+.p-corner.br { bottom: -3px; right: -3px; }
+
+/* 圖片佔位區塊設計（方便你隨時替換成 <img>） */
+.photo-placeholder {
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #F2F2F5,
+    #F2F2F5 12px,
+    #E9E9EE 12px,
+    #E9E9EE 24px
+  );
+  border: 1px dashed #B8B8C4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  color: #6E6E77;
+}
+
+.portrait-ratio {
+  aspect-ratio: 3 / 4;
+}
+
+.landscape-ratio {
+  aspect-ratio: 16 / 10;
+}
+
+.ph-crosshair {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  color: var(--light-text-muted);
+  margin-bottom: 10px;
+}
+
+.ph-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--light-text-main);
+  margin-bottom: 6px;
+}
+
+.ph-tip {
+  font-size: 0.8rem;
+  color: #6E6E77;
+}
+
+.frame-caption {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #6E6E77;
+}
+
+/* 帶圓點端點的工業分隔線 */
+.tech-divider {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background-color: var(--light-border);
+}
+
+.tech-divider.large-space {
+  margin: 0 0 110px;
+}
+
+.tech-divider::before,
+.tech-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--light-text-main);
+  transform: translateY(-50%);
+}
+
+.tech-divider::before { left: 0; }
+.tech-divider::after { right: 0; }
+
+/* 2. 邊注敘事區（大留白雙欄） */
+.ab-narrative-section {
+  margin-bottom: 120px;
+}
+
+.mn-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.mn-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mn-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--light-text-muted);
+}
+
+.mn-note strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--light-text-main);
+}
+
+.mn-body {
+  max-width: 720px;
+}
+
+.mn-lead {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: var(--light-text-main);
+  margin-bottom: 24px;
+}
+
+.mn-body p {
+  font-size: 1rem;
+  line-height: 1.9;
+  color: #4A4A54;
+}
+
+/* 3. 參考 Carme 的雙向自動滾動軟體技能軌道 (Infinite Marquee) */
+.software-marquee-section {
+  margin: 0 -40px 130px; /* 往左右兩側撐開形成滿版視覺帶 */
+  padding: 56px 0;
+  background-color: #EFEFF3;
+  border-top: 1px solid var(--light-border);
+  border-bottom: 1px solid var(--light-border);
+  overflow: hidden;
+}
+
+.marquee-header {
+  max-width: 1360px;
+  margin: 0 auto 32px;
+  padding: 0 64px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--light-text-main);
+}
+
+.marquee-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+
+.marquee-content {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.track-left {
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.track-right {
+  animation: marqueeRight 36s linear infinite;
+}
+
+/* 滑鼠移入時平滑暫停方便閱讀 */
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--light-border);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--light-text-main);
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.tool-pill .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--light-text-muted);
+}
+
+.tool-pill.is-dark {
+  background-color: #16161A;
+  border-color: #16161A;
+  color: #FFFFFF;
+}
+
+.tool-pill:hover {
+  border-color: var(--light-text-muted);
+  transform: translateY(-2px);
+}
+
+/* 4. 三大核心技能 × 代表照片非對稱展示區 */
+.skills-showcase-section {
+  margin-bottom: 120px;
+}
+
+.section-intro-row {
+  margin-bottom: 72px;
+}
+
+.sub-display-title {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  font-weight: 700;
+  margin-top: 10px;
+  color: var(--light-text-main);
+}
+
+.skill-feature-row {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 72px;
+  align-items: center;
+  margin-bottom: 120px; /* 大幅拉開垂直留白，消除擁擠感 */
+}
+
+.skill-feature-row:last-child {
+  margin-bottom: 0;
+}
+
+/* 偶數列改為左文右圖比例 */
+.skill-feature-row.is-reversed {
+  grid-template-columns: 0.85fr 1.15fr;
+}
+
+.skill-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--light-text-muted);
+  margin-bottom: 14px;
+}
+
+.skill-feature-info h4 {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 18px;
+  color: var(--light-text-main);
+}
+
+.skill-feature-info p {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: #4A4A54;
+  margin-bottom: 24px;
+}
+
+.skill-micro-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 18px;
+  border-top: 1px solid var(--light-border);
+}
+
+.skill-micro-list li {
+  position: relative;
+  padding-left: 18px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--light-text-main);
+}
+
+.skill-micro-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--light-text-muted);
+}
+
+/* 底部 CTA 區塊 */
+.cta-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding-top: 48px;
+}
+
+.cta-heading {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.ed-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 30px;
+  background-color: #16161A;
+  color: #FFFFFF;
+  border: 1.5px solid #16161A;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.ed-link-btn:hover {
+  background-color: var(--light-text-muted);
+  border-color: var(--light-text-muted);
+  transform: translateY(-2px);
+}
+
+/* RWD 響應式斷點 */
+@media (max-width: 960px) {
+  .ab-hero-grid,
+  .mn-row,
+  .skill-feature-row,
+  .skill-feature-row.is-reversed {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .ab-quick-specs {
+    grid-template-columns: 1fr;
+  }
+  .software-marquee-section {
+    margin: 0 -24px 80px;
+  }
+  .marquee-header {
+    padding: 0 24px;
+  }
+}
+
+/* =========================================
+   7. 內頁 02：EXPERIENCE（參考 Satz 極簡大留白目錄排版）
+   ========================================= */
+.satz-header {
+  padding-top: 12px;
+  margin-bottom: 110px; /* 拉開標題與內容的大留白呼吸感 */
+}
+
+.satz-ledger-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 110px; /* 四大分類之間留出極寬的垂直空間，一眼抓到重點 */
+  margin-bottom: 120px;
+}
+
+.satz-category-row {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+/* 左側極簡分類標題 */
+.satz-cat-label {
+  position: relative;
+  padding-top: 4px;
+}
+
+.satz-cat-label .cat-num {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--light-text-muted);
+  margin-bottom: 10px;
+}
+
+.satz-cat-label .cat-num::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--light-text-muted);
+}
+
+.satz-cat-label h3 {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  color: var(--light-text-main);
+}
+
+/* 右側條目清單（無多餘框線，僅保留乾淨底線與大字級層次） */
+.satz-cat-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1.5px solid var(--light-text-main);
+}
+
+.satz-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 32px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--light-border);
+  transition: padding-left 0.35s var(--transition-smooth), border-color 0.3s ease;
+}
+
+.satz-item:hover {
+  padding-left: 12px;
+  border-bottom-color: var(--light-text-main);
+}
+
+.satz-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.satz-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--light-text-main);
+  line-height: 1.4;
+}
+
+.satz-item.is-featured .satz-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.satz-sub {
+  font-size: 0.92rem;
+  color: #686876;
+}
+
+.satz-meta {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #686876;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .satz-header {
+    margin-bottom: 72px;
+  }
+  .satz-ledger-wrapper {
+    gap: 72px;
+  }
+  .satz-category-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .satz-item {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   8. 內頁 03：MAIN WORKS（大留白交錯網格 × 疊加抽屜檔案單頁）
+   ========================================= */
+.works-page-header {
+  margin-bottom: 120px;
+}
+
+.works-header-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+}
+
+.works-header-right {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-bottom: 10px;
+}
+
+.works-lead-desc {
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: #46464F;
+  max-width: 480px;
+}
+
+.works-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filter-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--light-border);
+  background-color: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #686876;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.filter-pill:hover {
+  border-color: var(--light-text-main);
+  color: var(--light-text-main);
+}
+
+.filter-pill.is-active {
+  background-color: #16161A;
+  border-color: #16161A;
+  color: #FFFFFF;
+}
+
+/* 大留白交錯雙欄網格（拉開水平 110px、垂直 180px 間距消除擁擠感） */
+.editorial-works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 110px;
+  row-gap: 180px;
+  margin-bottom: 220px; /* 為右側下沉卡片預留充足底部呼吸空間 */
+}
+
+/* 偶數欄向下錯開 96px，形成明顯的交錯節奏 */
+.ew-card.is-staggered {
+  transform: translateY(96px);
+}
+
+.ew-card.is-hidden {
+  display: none;
+}
+
+.ew-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 作品縮圖框（預設低彩度灰階 -> Hover 慢速轉原色 + 四角取景標記） */
+.ew-media-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: #EAEAEF;
+  border: 1px solid var(--light-border);
+  overflow: hidden;
+  margin-bottom: 24px;
+  transition: border-color 0.4s ease;
+}
+
+.ew-card:hover .ew-media-box {
+  border-color: var(--light-text-main);
+}
+
+.vf-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--light-text-muted);
+  border-style: solid;
+  z-index: 4;
+  opacity: 0;
+  transition: all 0.45s var(--transition-smooth);
+}
+
+.vf-corner.tl { top: 14px; left: 14px; border-width: 2px 0 0 2px; }
+.vf-corner.tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+.vf-corner.bl { bottom: 14px; left: 14px; border-width: 0 0 2px 2px; }
+.vf-corner.br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+
+.ew-card:hover .vf-corner {
+  opacity: 1;
+}
+
+.ew-visual-canvas {
+  width: 100%;
+  height: 100%;
+  filter: grayscale(100%);
+  transition: filter 0.6s var(--transition-smooth), transform 0.7s var(--transition-smooth);
+}
+
+.ew-visual-canvas img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ew-card:hover .ew-visual-canvas {
+  filter: grayscale(0%);
+  transform: scale(1.03);
+}
+
+.ew-placeholder-art {
+  width: 100%;
+  height: 100%;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #F2F2F6 0%, #E5E5EC 100%);
+}
+
+.art-grid-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #686876;
+}
+
+.ew-placeholder-art .ph-crosshair {
+  margin: auto;
+}
+
+/* 極簡文字層（僅保留編號、標題與一行簡短介紹） */
+.ew-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--light-text-muted);
+  margin-bottom: 8px;
+}
+
+.ew-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--light-text-main);
+  margin-bottom: 8px;
+  transition: color 0.3s ease;
+}
+
+.ew-card:hover .ew-title {
+  color: var(--light-text-muted);
+}
+
+.ew-excerpt {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: #5A5A64;
+}
+
+/* =========================================
+   第二層抽屜式作品單獨介紹畫面 (Stacked File Drawer Sheet)
+   ========================================= */
+.case-drawer-overlay {
+  position: fixed;
+  top: 44px; /* 比第一層抽屜略低 20px，形成檔案疊檔案的實體層次 */
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  z-index: 150;
+  background-color: #FFFFFF;
+  color: var(--light-text-main);
+  border-radius: 26px 26px 0 0;
+  border-top: 1.5px solid var(--light-border);
+  border-left: 1px solid var(--light-border);
+  border-right: 1px solid var(--light-border);
+  box-shadow: 0 -24px 64px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(102%);
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.6s;
+  will-change: transform;
+}
+
+.case-drawer-overlay.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.case-drawer-header {
+  position: relative;
+  height: 72px;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--light-border);
+  background-color: #FFFFFF;
+  border-radius: 26px 26px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.case-drawer-header::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--light-border);
+}
+
+.drawer-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--light-text-main);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--light-text-main);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.drawer-back-btn:hover {
+  background-color: #16161A;
+  color: #FFFFFF;
+}
+
+.case-modal-code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--light-text-muted);
+}
+
+.case-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 64px 40px 100px;
+}
+
+.case-dossier-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.cd-header {
+  margin-bottom: 56px;
+}
+
+.cd-title {
+  font-size: clamp(1.85rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 32px;
+}
+
+.cd-specs-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1.5px solid var(--light-text-main);
+  border-bottom: 1px solid var(--light-border);
+}
+
+.cd-spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cd-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #8A8A98;
+}
+
+.cd-val {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--light-text-main);
+}
+
+.cd-hero-visual {
+  margin: 0 0 72px;
+}
+
+.cd-narrative-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 64px;
+  margin-bottom: 80px;
+}
+
+.cd-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--light-text-muted);
+  margin-bottom: 12px;
+}
+
+.cd-block h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.cd-block p {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: #4A4A54;
+}
+
+.cd-gallery-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+@media (max-width: 960px) {
+  .works-header-split,
+  .editorial-works-grid,
+  .cd-specs-bar,
+  .cd-narrative-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .editorial-works-grid {
+    margin-bottom: 120px;
+  }
+  .ew-card.is-staggered {
+    transform: none;
+  }
+  .case-drawer-overlay {
+    top: 28px;
+    left: 0;
+    right: 0;
+  }
+}
+
+/* =========================================
+   9. 內頁 04：PERSONAL（個人創作 × 動畫放映室 × 交錯畫廊）
+   ========================================= */
+.personal-filter-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--light-border);
+  background-color: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #686876;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.personal-filter-pill:hover {
+  border-color: var(--light-text-main);
+  color: var(--light-text-main);
+}
+
+.personal-filter-pill.is-active {
+  background-color: #16161A;
+  border-color: #16161A;
+  color: #FFFFFF;
+}
+
+/* 個人動態精選放映台 (Featured Motion Reel Stage) */
+.motion-reel-stage {
+  margin-bottom: 140px;
+}
+
+.reel-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--light-text-main);
+  margin-bottom: 16px;
+}
+
+.reel-spec {
+  color: #686876;
+  font-weight: 500;
+}
+
+.reel-frame-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #16161A;
+  border: 1.5px solid var(--light-text-main);
+  overflow: hidden;
+}
+
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: 0;
+}
+
+/* 深色電影放映佔位框（凸顯動畫作品的劇場感） */
+.reel-placeholder {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #23232A 0%, #141418 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px;
+  color: #F6F6F8;
+}
+
+.reel-placeholder .ph-code {
+  color: #FFFFFF;
+}
+
+.reel-placeholder .ph-tip {
+  color: #8A8A98;
+}
+
+.play-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+  transition: all 0.35s var(--transition-smooth);
+}
+
+.reel-frame-box:hover .play-ring {
+  background-color: var(--light-text-muted);
+  border-color: var(--light-text-muted);
+  transform: scale(1.08);
+}
+
+/* 個人創作卡片沿用大留白交錯網格設定 */
+.pw-card {
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.pw-card.is-staggered {
+  transform: translateY(96px);
+}
+
+.pw-card.is-hidden {
+  display: none;
+}
+
+.pw-card:hover .ew-media-box {
+  border-color: var(--light-text-main);
+}
+
+.pw-card:hover .vf-corner {
+  opacity: 1;
+}
+
+.pw-card:hover .ew-visual-canvas {
+  filter: grayscale(0%);
+  transform: scale(1.03);
+}
+
+.pw-card:hover .ew-title {
+  color: var(--light-text-muted);
+}
+
+/* 動畫卡片右上角動態識別徽章 */
+.motion-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: rgba(22, 22, 26, 0.88);
+  backdrop-filter: blur(6px);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hover-preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 抽屜彈窗內的影片播放器容器 */
+.cd-video-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: #16161A;
+  overflow: hidden;
+}
+
+.cd-video-stage video,
+.cd-video-stage iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border: 0;
+}
+
+@media (max-width: 960px) {
+  .pw-card.is-staggered {
+    transform: none;
+  }
+  .motion-reel-stage {
+    margin-bottom: 80px;
+  }
+}
+
+/* =========================================
+   10. 內頁 05：CONTACT（聯絡方式、PDF 下載與社群 Icon 預留列）
+   ========================================= */
+.contact-page-header {
+  margin-bottom: 88px;
+}
+
+.contact-header-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 64px;
+  align-items: end;
+}
+
+.contact-lead-desc {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: #46464F;
+  padding-bottom: 12px;
+}
+
+/* 核心聯絡雙欄卡片 */
+.contact-action-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  margin-bottom: 110px;
+}
+
+.contact-card-box {
+  position: relative;
+  background-color: #FFFFFF;
+  border: 1.5px solid var(--light-border);
+  padding: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 0.35s ease;
+}
+
+.contact-card-box:hover {
+  border-color: var(--light-text-main);
+}
+
+/* 右側深炭黑 PDF 檔案卡（形成高對比視覺焦點） */
+.contact-card-box.is-dark-dossier {
+  background-color: #16161A;
+  border-color: #16161A;
+  color: #FFFFFF;
+}
+
+.contact-card-box.is-dark-dossier .p-corner {
+  background-color: #FFFFFF;
+}
+
+.cc-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #8A8A98;
+  margin-bottom: 32px;
+}
+
+.cc-status {
+  color: var(--light-text-muted);
+}
+
+.cc-email-link {
+  display: block;
+  font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+  font-weight: 700;
+  color: var(--light-text-main);
+  text-decoration: none;
+  word-break: break-all;
+  margin-bottom: 36px;
+  transition: color 0.25s ease;
+}
+
+.cc-email-link:hover {
+  color: var(--light-text-muted);
+}
+
+.cc-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.dossier-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 24px;
+  border: 1.5px solid var(--light-border);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--light-text-main);
+  text-decoration: none;
+  transition: all 0.25s ease;
+}
+
+.dossier-btn-outline:hover {
+  border-color: #16161A;
+  background-color: #F6F6F8;
+}
+
+.cc-dossier-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 14px;
+}
+
+.cc-dossier-desc {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #A0A0AE;
+  margin-bottom: 32px;
+}
+
+.cc-download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  background-color: #FFFFFF;
+  color: #16161A;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.cc-download-btn:hover {
+  background-color: var(--accent-dot);
+  color: #FFFFFF;
+}
+
+/* 個人社群連結列（含預留 Icon 容器框） */
+.social-channels-section {
+  margin-bottom: 96px;
+}
+
+.social-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1.5px solid var(--light-text-main);
+  margin-bottom: 8px;
+}
+
+.social-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: #8A8A98;
+}
+
+.social-links-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 64px;
+}
+
+.social-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--light-border);
+  text-decoration: none;
+  color: var(--light-text-main);
+  transition: all 0.3s var(--transition-smooth);
+}
+
+.social-row-item:hover {
+  padding-left: 16px;
+  border-bottom-color: var(--light-text-main);
+}
+
+.social-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* 預留的社群 Icon 標準化容器框（可直接放入 <svg> 或 <img>） */
+.social-icon-slot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--light-border);
+  background-color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.social-icon-slot svg,
+.social-icon-slot img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.social-row-item:hover .social-icon-slot {
+  border-color: #16161A;
+  background-color: #16161A;
+  color: #FFFFFF;
+}
+
+.social-name-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.social-name-group strong {
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.social-name-group span {
+  font-size: 0.84rem;
+  color: #686876;
+}
+
+.social-arrow {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: #686876;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-row-item:hover .social-arrow {
+  transform: translate(4px, -4px);
+  color: var(--light-text-muted);
+}
+
+/* 頁尾回到首頁星系按鈕 */
+.dossier-end-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--light-border);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #8A8A98;
+}
+
+.back-orbit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--light-border);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--light-text-main);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.back-orbit-btn:hover {
+  background-color: #16161A;
+  border-color: #16161A;
+  color: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+  .contact-header-split,
+  .contact-action-grid,
+  .social-links-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .contact-card-box {
+    padding: 32px 24px;
+  }
+}
+
+/* 統一圖片滿版不變形設定 */
+.fit-cover-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.fit-cover-img.portrait-ratio {
+  aspect-ratio: 3 / 4;
+  object-position: center top;
+}
+
+.fit-cover-img.landscape-ratio {
+  aspect-ratio: 16 / 10;
+}
+
+/* 讓抽屜彈窗內的主圖與細節圖容器在放入 img 時緊密貼合 */
+#cmImageStage.has-image,
+.cd-gallery-item .photo-placeholder.has-image {
+  padding: 0;
+  border: 1px solid var(--light-border);
+  background: #EAEAEF;
+}
+
+/* =========================================
+   細節展示圖連結至實作網站樣式
+   ========================================= */
+.detail-site-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.detail-site-link img {
+  transition: transform 0.65s var(--transition-smooth);
+}
+
+.detail-site-link:hover img {
+  transform: scale(1.025);
+}
+
+.site-link-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 4;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: rgba(22, 22, 26, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.detail-site-link:hover .site-link-badge {
+  background-color: var(--light-text-muted);
+  transform: translateY(-2px);
+}
+
+/* 1. 平板尺寸過渡 (769px ~ 1024px) */
+@media (max-width: 1024px) {
+  .core-name {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+  .core-role {
+    font-size: 0.5rem;
+    margin-bottom: 10px;
+  }
+  .core-intro {
+    font-size: 0.5rem;
+    margin-bottom: 12px;
+  }
+  .planet-node {
+    width: calc(var(--size) * 0.82);
+    height: calc(var(--size) * 0.82);
+    margin-left: calc(var(--size) * 0.82 / -2);
+    margin-top: calc(var(--size) * 0.82 / -2);
+  }
+}
+
+@media (max-width: 1440px) {
+  .core-name {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+  .core-role {
+    font-size: 0.5rem;
+    margin-bottom: 10px;
+  }
+  .core-intro {
+    font-size: 0.5rem;
+    margin-bottom: 12px;
+  }
+  .planet-node {
+    width: calc(var(--size) * 0.82);
+    height: calc(var(--size) * 0.82);
+    margin-left: calc(var(--size) * 0.82 / -2);
+    margin-top: calc(var(--size) * 0.82 / -2);
+  }
+}
+
+/* 2. 手機與直立平板尺寸 (768px 以下) */
+@media (max-width: 768px) {
+  /* 外框線內縮，保留四角圓點 */
+  .hud-border-box {
+    inset: 12px;
+    border-width: 1.5px;
+  }
+
+  /* 保留四周所有文字與導覽按鈕，精簡字級與間距避免擁擠 */
+  .hud-corner.top-left {
+    top: 22px;
+    left: 22px;
+  }
+  .hud-corner.top-right {
+    top: 22px;
+    right: 22px;
+  }
+  .hud-corner.bottom-left {
+    display: flex;
+    bottom: 22px;
+    left: 22px;
+    max-width: 44%;
+  }
+  .hud-corner.bottom-right {
+    display: flex;
+    bottom: 22px;
+    right: 22px;
+    align-items: flex-end;
+    gap: 5px;
+  }
+
+  .hud-strong {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+  .hud-sub {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+  .hud-btn {
+    padding: 7px 12px;
+    font-size: 0.72rem;
+  }
+
+  /* 右下角 01~05 圓形按鈕縮小為 30px，整齊排成一列 */
+  .hud-index-dots {
+    gap: 4px;
+  }
+  .hud-dot-btn {
+    width: 30px;
+    height: 30px;
+    font-size: 0.6rem;
+  }
+
+  .core-inner-ring {
+    inset: 8px;
+    border-width: 2px;
+  }
+  .core-tag {
+    font-size: 0.56rem;
+    margin-bottom: 4px;
+  }
+  .core-name {
+    font-size: 1.38rem;
+    margin-bottom: 4px;
+  }
+  .core-role {
+    font-size: 0.68rem;
+    margin-bottom: 8px;
+  }
+  .core-divider {
+    margin-bottom: 8px;
+  }
+  .core-intro {
+    font-size: 0.66rem;
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+  .core-hint {
+    font-size: 0.52rem;
+  }
+
+  /* 用寬高比例縮小行星，不覆蓋 JS 的 translate3d 軌道定位 */
+  .planet-node {
+    width: calc(var(--size) * 0.62);
+    height: calc(var(--size) * 0.62);
+    margin-left: calc(var(--size) * 0.62 / -2);
+    margin-top: calc(var(--size) * 0.62 / -2);
+  }
+  .p-num {
+    font-size: 0.76rem;
+  }
+  .p-sub {
+    font-size: 0.55rem;
+  }
+  .p-title {
+    font-size: 0.68rem;
+  }
+
+  /* 抽屜彈窗手機版適配 */
+  .page-overlay {
+    top: 16px;
+    left: 0;
+    right: 0;
+    border-radius: 22px 22px 0 0;
+  }
+  .page-overlay-header {
+    padding: 0 24px;
+    border-radius: 22px 22px 0 0;
+  }
+  .page-overlay-body {
+    padding: 40px 24px 64px;
+  }
+}
+
+/* 3. 極窄手機微調 (400px 以下，如 iPhone SE) */
+@media (max-width: 400px) {
+  .hud-corner.bottom-left {
+    display: none; /* 極窄螢幕下優先保留右下角 01~05 導覽按鈕，避免左右互撞 */
+  }
+  .central-core-circle {
+    width: 205px;
+    height: 205px;
+    padding: 14px;
+  }
+  .core-intro br {
+    display: none;
+  }
+}
